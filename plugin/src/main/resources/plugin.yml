@@ -1,0 +1,19 @@
+name: EmberfangPack
+version: '${version}'
+main: com.example.emberfang.EmberfangPlugin
+# On the new version scheme some builds expect api-version '26.1'. If the
+# server refuses to load, switch this to '26.1'.
+api-version: '1.21'
+description: Integration pack tying MythicMobs, MythicCrucible, ModelEngine and Oraxen together.
+author: you
+softdepend: [MythicMobs, MythicCrucible, ModelEngine, Oraxen]
+commands:
+  emberfang:
+    description: Emberfang admin commands.
+    usage: /emberfang <spawn|weapon|core|info>
+    aliases: [ef]
+    permission: emberfang.admin
+permissions:
+  emberfang.admin:
+    description: Access to Emberfang admin commands.
+    default: op

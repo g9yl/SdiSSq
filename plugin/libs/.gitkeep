@@ -1,0 +1,2 @@
+# Put premium plugin jars here (e.g. ModelEngine-R4.0.9.jar) if you need to
+# compile against their API. See build.gradle.kts for how they are referenced.

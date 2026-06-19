@@ -1,0 +1,61 @@
+#####################################################################
+# Emberfang Warlord  —  boss mob
+# -------------------------------------------------------------------
+# - Uses a ModelEngine model (applied in EmberfangOnSpawn).
+# - Holds the MythicCrucible "EmberfangBlade" as a cosmetic weapon.
+# - Drops from EmberfangDrops (see ../DropTables/EmberfangDrops.yml).
+#####################################################################
+
+EmberfangWarlord:
+  Type: WITHER_SKELETON
+  Display: '<gradient:#ff3c00:#ffb300>Emberfang Warlord</gradient>'
+  Health: 2500
+  Damage: 9
+  Armor: 8
+  Options:
+    MovementSpeed: 0.30
+    FollowRange: 40
+    KnockbackResistance: 0.8
+    PreventOtherDrops: true
+    AlwaysShowName: true
+    Despawn: false
+    MaxCombatDistance: 60
+  Modules:
+    ThreatTable: true
+  Equipment:
+  # Crucible items are registered as MythicMobs items, so they can be
+  # referenced by id here. HAND = main hand.
+  - EmberfangBlade HAND
+  AIGoalSelectors:
+  - 0 clear
+  - 1 meleeattack
+  - 2 randomstroll
+  - 3 lookatplayers
+  - 4 lookaround
+  AITargetSelectors:
+  - 0 clear
+  - 1 players
+  Skills:
+  - skill{s=EmberfangOnSpawn} ~onSpawn
+  - skill{s=EmberfangFireball} ~onTimer:60
+  - skill{s=EmberfangFlameDash} ~onTimer:120
+  - skill{s=EmberfangMeteor} ~onTimer:280
+  - skill{s=EmberfangSummonImps} ~onTimer:360
+  - skill{s=EmberfangEnrageCheck} ~onTimer:40
+  - skill{s=EmberfangFireball} ~onDamaged 0.15
+  DropTable: EmberfangDrops
+
+# Add summoned by the Warlord
+EmberfangImp:
+  Type: BLAZE
+  Display: '<gold>Emberfang Imp'
+  Health: 60
+  Damage: 4
+  Options:
+    MovementSpeed: 0.32
+    Despawn: true
+    PreventOtherDrops: true
+  Skills:
+  - skill{s=ImpSpawnFx} ~onSpawn
+  - ignite{ticks=40} @trigger ~onAttack
+  DropTable: EmberfangImpDrops

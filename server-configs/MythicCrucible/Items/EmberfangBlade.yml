@@ -1,0 +1,53 @@
+#####################################################################
+# Emberfang Blade  —  MythicCrucible custom weapon
+# -------------------------------------------------------------------
+# Crucible items are an extension of MythicMobs items, so they can use
+# skill triggers (~onRightClick, ~onAttack, ~onSneak, ...).
+# The referenced metaskills live in
+#   ../../MythicMobs/Skills/EmberfangSkills.yml
+#
+# CustomModelData (110001) is set so you can point this item at the
+# Oraxen-generated model (emberfang_blade) if you want the custom
+# texture on the functional weapon — see ../../Oraxen/items/emberfang.yml.
+#####################################################################
+
+EmberfangBlade:
+  Id: NETHERITE_SWORD
+  Display: '<gradient:#ff5e00:#ffd000>Emberfang Blade</gradient>'
+  Lore:
+  - ''
+  - "<gray>Forged in the Warlord's dying breath."
+  - '<dark_gray>Right-click: unleash a fire nova.'
+  - '<dark_gray>Attacks ignite your foes.'
+  - ''
+  - '<gold>Emberfang Set'
+  Options:
+    Unbreakable: true
+    HideFlags: true
+    Repairable: false
+  Attributes:
+    MainHand:
+      Damage: 12
+      AttackSpeed: 1.6
+  Enchantments:
+  - FIRE_ASPECT:2
+  - UNBREAKING:3
+  CustomModelData: 110001
+  Skills:
+  - skill{s=EmberfangBladeNova} ~onRightClick
+  - skill{s=EmberfangBladeOnHit} @trigger ~onAttack
+
+  # ── Optional crafting recipe ──────────────────────────────────────
+  # Crucible's recipe schema varies between builds. Uncomment and adapt
+  # to the version you run. Example (shaped) layout:
+  #
+  # Crafting:
+  #   EmberfangBladeRecipe:
+  #     Type: SHAPED
+  #     Pattern:
+  #     - " C "
+  #     - " C "
+  #     - " S "
+  #     Ingredients:
+  #       C: oraxen{type=emberfang_core}
+  #       S: NETHERITE_INGOT

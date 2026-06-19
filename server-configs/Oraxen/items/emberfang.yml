@@ -1,0 +1,39 @@
+#####################################################################
+# Emberfang  —  Oraxen custom items
+# -------------------------------------------------------------------
+# Drop your textures into:
+#   /plugins/Oraxen/pack/assets/minecraft/textures/item/
+#     emberfang_core.png
+#     emberfang_blade.png
+#
+# `itemname` maps to the 1.21+ item_name component. Older Oraxen builds
+# used `displayname` instead — switch if your version doesn't apply it.
+#####################################################################
+
+emberfang_core:
+  itemname: "<gradient:#ff5e00:#ffd000>Emberfang Core</gradient>"
+  material: PAPER
+  excludeFromInventory: false
+  lore:
+  - "<gray>A smouldering ember torn from the Warlord."
+  - "<dark_gray>Crafting material."
+  Pack:
+    generate_model: true
+    parent_model: item/generated
+    textures:
+    - item/emberfang_core
+
+emberfang_blade:
+  itemname: "<gradient:#ff5e00:#ffd000>Emberfang Blade</gradient>"
+  material: NETHERITE_SWORD
+  excludeFromInventory: false
+  lore:
+  - "<gray>The cosmetic twin of the Warlord's blade."
+  Pack:
+    generate_model: true
+    parent_model: item/handheld
+    textures:
+    - item/emberfang_blade
+  Mechanics:
+    durability:
+      value: 4000

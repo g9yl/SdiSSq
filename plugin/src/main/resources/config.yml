@@ -1,0 +1,7 @@
+# EmberfangPack configuration
+emberfang:
+  boss-id: EmberfangWarlord
+  weapon-id: EmberfangBlade
+  oraxen-core-id: emberfang_core
+  # Broadcast a server-wide message when the Warlord is slain.
+  broadcast-on-death: true

@@ -1,0 +1,23 @@
+#####################################################################
+# Emberfang drop tables
+# -------------------------------------------------------------------
+# Drop line format:  <item> <amount|min-max> <chance 0-1>
+#
+# - "EmberfangBlade"      -> the MythicCrucible weapon (a MythicMobs item)
+# - "oraxen emberfang_core ..." -> Oraxen custom item
+#       (requires the Oraxen <-> MythicMobs hook to be active)
+#####################################################################
+
+EmberfangDrops:
+  TotalItems: -1                 # roll every line independently
+  Drops:
+  - EmberfangBlade 1 0.30        # 30% chance to drop the boss weapon
+  - oraxen emberfang_core 2-4 1  # always drops 2-4 Emberfang Cores
+  - GOLD_INGOT 5-9 1
+  - exp 4000 1
+
+EmberfangImpDrops:
+  TotalItems: -1
+  Drops:
+  - oraxen emberfang_core 0-1 0.5
+  - exp 50 1

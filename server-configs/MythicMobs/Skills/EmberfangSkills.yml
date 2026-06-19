@@ -1,0 +1,134 @@
+#####################################################################
+# Emberfang Warlord  —  MythicMobs skill library
+# -------------------------------------------------------------------
+# Target syntax : MythicMobs 5.9.x  (Minecraft 26.1.2 / Java 25)
+# Requires      : ModelEngine  (for the `model` and `state` mechanics)
+#
+# NOTE: the `model{mid=...}` / `state{mid=...}` mechanics are provided
+#       by the ModelEngine <-> MythicMobs bridge. The model id must
+#       match the blueprint id you place in /plugins/ModelEngine.
+#       See ../../ModelEngine/README.md.
+#####################################################################
+
+# ── Spawn setup ────────────────────────────────────────────────────
+EmberfangOnSpawn:
+  Skills:
+  - model{mid=emberfang_warlord} @self
+  - message{m="<dark_red>The <gradient:#ff3c00:#ffb300>Emberfang Warlord</gradient><dark_red> awakens!"} @PlayersInRadius{r=45}
+  - sound{s=entity.wither.spawn;v=1;p=0.7} @self
+  - potion{type=FIRE_RESISTANCE;duration=999999;level=1} @self
+
+# ── Ranged: fireball volley (on a timer) ───────────────────────────
+EmberfangFireball:
+  Cooldown: 5
+  Conditions:
+  - targetwithin{d=30}
+  Skills:
+  - state{mid=emberfang_warlord;s=cast;li=3;lo=3} @self
+  - sound{s=entity.blaze.shoot;v=1.2;p=0.8} @self
+  - delay 8
+  - projectile{onTick=EFireballTrail;onHit=EFireballHit;onEnd=EFireballHit;v=14;i=1;hR=1.2;vR=1.2;mr=40;g=0.05} @target
+
+EFireballTrail:
+  Skills:
+  - effect:particles{p=flame;amount=6;hS=0.1;vS=0.1;speed=0.01} @origin
+  - effect:particles{p=smoke;amount=2} @origin
+
+EFireballHit:
+  Skills:
+  - effect:particles{p=explosion;amount=1} @origin
+  - sound{s=entity.generic.explode;v=1;p=1} @origin
+  - damage{amount=14;element=fire} @EntitiesInRadius{r=3}
+  - ignite{ticks=80} @EntitiesInRadius{r=3}
+
+# ── Mobility: flame dash / gap-closer ──────────────────────────────
+EmberfangFlameDash:
+  Cooldown: 9
+  Conditions:
+  - targetwithin{d=25}
+  - targetnotwithin{d=6}
+  Skills:
+  - state{mid=emberfang_warlord;s=dash;li=2;lo=2} @self
+  - sound{s=entity.blaze.shoot;v=1;p=0.5} @self
+  - leap{velocity=60} @target
+  - delay 6
+  - effect:particles{p=flame;amount=30;hS=0.6;vS=0.4;speed=0.05} @self
+  - damage{amount=10;element=fire} @EntitiesInRadius{r=3.5}
+  - throw{velocity=8;velocityY=4} @EntitiesInRadius{r=3.5}
+
+# ── Summon adds ────────────────────────────────────────────────────
+EmberfangSummonImps:
+  Cooldown: 18
+  Conditions:
+  - targetwithin{d=35}
+  Skills:
+  - message{m="<gold>Emberfang Warlord<dark_red> calls his imps!"} @PlayersInRadius{r=45}
+  - state{mid=emberfang_warlord;s=summon;li=4;lo=4} @self
+  - summon{type=EmberfangImp;amount=3;radius=4;onSpawnSkill=ImpSpawnFx} @self
+
+ImpSpawnFx:
+  Skills:
+  - effect:particles{p=flame;amount=40;hS=0.5;vS=0.8;speed=0.05} @self
+  - sound{s=entity.blaze.burn;v=1;p=1.2} @self
+
+# ── Telegraphed meteor strikes ─────────────────────────────────────
+EmberfangMeteor:
+  Cooldown: 14
+  Conditions:
+  - targetwithin{d=30}
+  Skills:
+  - message{m="<dark_red>Meteors rain from the sky!"} @PlayersInRadius{r=45}
+  - skill{s=EMeteorTelegraph} @PlayersInRadius{r=25}
+
+EMeteorTelegraph:
+  Skills:
+  - effect:particlesphere{particle=flame;radius=2.5;amount=40} @origin
+  - effect:particlering{particle=lava;radius=2.5;points=24} @origin
+  - sound{s=entity.blaze.shoot;v=1;p=0.6} @origin
+  - delay 30
+  - effect:particles{p=explosion;amount=2} @origin
+  - sound{s=entity.generic.explode;v=1;p=0.9} @origin
+  - damage{amount=16;element=fire} @EntitiesInRadius{r=3}
+  - ignite{ticks=100} @EntitiesInRadius{r=3}
+
+# ── Enrage at < 30% HP (fires once, gated by a mob variable) ────────
+# If `mobvariableequals` differs in your MythicMobs build, replace the
+# condition with `variableinscope{var=caster.enraged;value=0}`.
+EmberfangEnrageCheck:
+  Conditions:
+  - health{h=<30%}
+  - mobvariableequals{var=enraged;value=0}
+  Skills:
+  - setvariable{var=caster.enraged;type=INTEGER;value=1}
+  - message{m="<dark_red><b>The Emberfang Warlord ENRAGES!</b>"} @PlayersInRadius{r=45}
+  - sound{s=entity.ender_dragon.growl;v=1;p=1.2} @self
+  - state{mid=emberfang_warlord;s=enrage;li=5;lo=5} @self
+  - aura{auraName=emberfang_enrage;duration=999999;interval=20;onTick=EnrageTick} @self
+
+EnrageTick:
+  Skills:
+  - effect:particles{p=flame;amount=10;hS=0.6;vS=1;speed=0.02} @self
+  - damage{amount=4;element=fire} @EntitiesInRadius{r=4}
+
+#####################################################################
+# Emberfang Blade  —  weapon skills (used by the MythicCrucible item)
+# The caster is the player holding the item.
+#####################################################################
+
+# Right-click: fire nova around the wielder
+EmberfangBladeNova:
+  Cooldown: 6
+  Skills:
+  - sound{s=entity.blaze.shoot;v=1;p=0.6} @self
+  - effect:particlesphere{particle=flame;radius=4;amount=80} @self
+  - effect:particlering{particle=lava;radius=4;points=40} @self
+  - damage{amount=10;element=fire} @EntitiesInRadius{r=5}
+  - ignite{ticks=80} @EntitiesInRadius{r=5}
+  - throw{velocity=10;velocityY=5} @EntitiesInRadius{r=5}
+
+# On hit: extra fire damage + ignite the victim
+EmberfangBladeOnHit:
+  Skills:
+  - ignite{ticks=60} @trigger
+  - effect:particles{p=flame;amount=12} @trigger
+  - damage{amount=3;element=fire} @trigger
